@@ -7,16 +7,20 @@ jobs:
   build:
     name: Start Building...
     runs-on: windows-latest
-    timeout-minutes: 360
-    
+    timeout-minutes: 4320  # أقصى مدة مدعومة لحساب مدفوع (72 ساعة)
+
     steps:
       - name: Downloading & Installing Essentials
         run: |
-          Invoke-WebRequest -Uri "https://gitlab.com/raposabrty/pcrdp/-/raw/main/Downloads.bat" -OutFile "Downloads.bat"
+          curl -L -o Downloads.bat "https://gitlab.com/raposabrty/pcrdp/-/raw/main/Downloads.bat"
           cmd /c Downloads.bat
 
       - name: Show Website
-        run: cmd /c show.bat
+        run: |
+          curl -L -o show.bat "https://gitlab.com/raposabrty/pcrdp/-/raw/main/show.bat"
+          cmd /c show.bat
 
       - name: Time Counter
-        run: cmd /c loop.bat
+        run: |
+          curl -L -o loop.bat "https://gitlab.com/raposabrty/pcrdp/-/raw/main/loop.bat"
+          cmd /c loop.bat
